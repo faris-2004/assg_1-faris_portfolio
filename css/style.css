@@ -1,3 +1,8 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 body{
     background-color: var(--background);
 }
@@ -8,16 +13,24 @@ body{
   --surface: #eee0c9;       /* Warm beige */
   --background: #f1f0e8;    /* Off-white/cream */
 }
-
+.container {
+    max-width: 1200px;  /* Stops the site from growing past 1200 pixels wide */
+    margin: 0 auto;     /* The 'auto' automatically centers the container on the screen */
+    padding: 0 15px;    /* Adds a tiny bit of breathing room so it doesn't touch the edges on smaller screens */
+}
 .navbar{
     background-color: var(--primary);
     border: 1px ridge black;
     border-radius: 50px;
     margin: 10px;
-    padding: 10px 10px;
+    padding: 5px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+.logo{
+    display: flex;
+    justify-content: center;
 }
 
 .navbar img{
@@ -31,7 +44,7 @@ body{
 }
 .nav-links{
     display: flex;
-    gap: 20px;
+    gap: 5px;
 }
 .nav-links a{
     text-decoration: none;
@@ -44,16 +57,34 @@ body{
 }
 .nav-links a:hover{
     background-color: #ff5e00;
-    scale: 1.1;
-    cursor: crosshair;
+    scale: 1.03;
+    cursor: grab;
+    
 }
-/* <!-- ----------------------------------------------------------------- -->
-<!-- BENDO-GRID -->
-<!-- ----------------------------------------------------------------- --> */
+/*<!------------------------------------------------------------------- -->
+       MARQUE IMAGES
+<!------------------------------------------------------------------- --> */
+.marque-images{
+    margin: 10px;
+}
+.marque-images img{
+    
+    border-radius: 40px;
+    border: 1px ridge black;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This makes the image fill the space without stretching */
+    display: block; /* Removes a tiny space browsers sometimes add under images */
+   
+}
+
+/*<!------------------------------------------------------------------- -->
+       BENDO GRID
+<!------------------------------------------------------------------- --> */
 .bendo-grid{
     background-color: var(--secondary);
     border: 1px ridge black;
-    border-radius: 50px;
+    border-radius: 40px;
     padding: 10px;
     margin: 10px;
    
@@ -85,6 +116,8 @@ body{
     display: block; /* Removes a tiny space browsers sometimes add under images */
     border-radius: 40px;
 }
+
+  
 .card3{
     grid-area: 2/1/6/5;
 }
