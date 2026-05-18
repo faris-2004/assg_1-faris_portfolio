@@ -1,0 +1,107 @@
+*<!------------------------------------------------------------------- -->
+       MARQUE IMAGES
+<!------------------------------------------------------------------- --> */
+/* =========================================
+   INFINITE SCROLLING MARQUEE
+   ========================================= */
+
+/* Update the existing image-marquee-box rule to hide overflowing images */
+.image-marquee-box {
+    border: 1px ridge black;
+    border-radius: 40px;
+    background-color: var(--surface);
+    padding: 0; /* Changed to 0 so the images go edge-to-edge */
+
+    position: relative; /* Needed so the dots stick to the bottom */
+    overflow: hidden;   /* CRITICAL: Hides any images that slide outside the box */
+
+    display: flex;
+    align-items: center; /* Centers the track vertically */
+}
+
+/* The long train track that holds all 6 images */
+.marquee-track {
+    display: flex;
+    gap: 15px; /* Space between each photo */
+    width: max-content; /* Forces the track to stretch as long as the images need */
+
+    /* The Animation: name | time | steady speed | loops forever */
+    animation: scroll-left 15s linear infinite;
+}
+
+/* Accessibility Trick: Pause the animation if the user hovers their mouse over it */
+.marquee-track:hover {
+    animation-play-state: paused;
+    cursor: grab;
+}
+
+/* Uniform styling for the images so they don't look messy */
+.marquee-track img {
+    height: 300px; /* Adjust this to make your slider taller or shorter */
+    width: 400px;  /* Keep widths identical so the math works perfectly */
+    object-fit: cover; /* Stops images from stretching out of proportion */
+    border-radius: 15px; /* Slight rounding on the images inside the box */
+}
+
+/* The Animation Engine */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0); /* Start normal */
+    }
+    100% {
+        /* Move left by exactly half the track length.
+           Since the second half of the track is a clone of the first,
+           it lines up flawlessly! */
+        transform: translateX(-50%);
+    }
+}
+
+/* =========================================
+   THE SLIDER DOTS
+   ========================================= */
+.slider-dots {
+    position: absolute; /* Takes them out of normal flow */
+    bottom: 20px;       /* Pushes them to the bottom of the marquee box */
+    width: 100%;        /* Spans the whole box */
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    z-index: 10;        /* Makes sure they stay on top of the sliding images */
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--surface);
+    border: 1px solid black;
+    border-radius: 50%;
+}
+
+
+
+!-- ----------------------------------------------------------------- -->
+<!-- MARQUE-IMAGES-->
+
+<main class="container">
+
+ <div class="image-marquee-box">
+
+            <div class="marquee-track">
+                <img src="images/bendo-grid-photo.jpeg" alt="Portfolio 1">
+                <img src="images/hackathon-win.jpeg" alt="Portfolio 2">
+                <img src="images/logo.png" alt="Portfolio 3">
+
+                <img src="images/bendo-grid-photo.jpeg" alt="Portfolio 1">
+                <img src="images/hackathon-win.jpeg" alt="Portfolio 2">
+                <img src="images/logo.png" alt="Portfolio 3">
+            </div>
+
+            <div class="slider-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+        </div>
